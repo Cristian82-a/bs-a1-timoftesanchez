@@ -1,0 +1,39 @@
+<section id="inicio">
+  <div id="carruselClub" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+    <div class="carousel-indicators">
+      @for (diapositiva of diapositivas; track diapositiva.titulo; let i = $index, primera = $first) {
+        <button
+          type="button"
+          data-bs-target="#carruselClub"
+          [attr.data-bs-slide-to]="i"
+          [class.active]="primera"
+          [attr.aria-label]="'Diapositiva ' + (i + 1)"
+        ></button>
+      }
+    </div>
+
+    <div class="carousel-inner">
+      @for (diapositiva of diapositivas; track diapositiva.titulo; let primera = $first) {
+        <div class="carousel-item" [class.active]="primera">
+          <img [src]="diapositiva.imagen" class="d-block w-100" [alt]="diapositiva.titulo" />
+          <div class="carousel-caption">
+            <h1 class="fw-bold">{{ diapositiva.titulo }}</h1>
+            <p class="lead">{{ diapositiva.texto }}</p>
+            <a href="#inscripcion" class="btn btn-warning btn-lg fw-semibold">Inscríbete</a>
+          </div>
+        </div>
+      }
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carruselClub" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Anterior</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carruselClub" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Siguiente</span>
+    </button>
+
+  </div>
+</section>
