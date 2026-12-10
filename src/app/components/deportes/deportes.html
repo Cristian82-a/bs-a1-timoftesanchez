@@ -1,0 +1,14 @@
+<section id="deportes" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-2">Nuestros deportes</h2>
+    <p class="text-center text-secondary mb-5">Elige tu disciplina y empieza esta temporada.</p>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+      @for (deporte of deportes; track deporte.nombre) {
+        <div class="col">
+          <app-tarjeta-deporte [deporte]="deporte" />
+        </div>
+      }
+    </div>
+  </div>
+</section>

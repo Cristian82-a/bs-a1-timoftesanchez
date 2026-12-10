@@ -1,0 +1,17 @@
+<div class="card h-100 shadow-sm border-0">
+  <div class="card-body text-center">
+    <div class="display-4 mb-3">{{ deporte().icono }}</div>
+    <h3 class="card-title h5 fw-bold">{{ deporte().nombre }}</h3>
+
+    @if (deporte().plazasLimitadas) {
+      <span class="badge text-bg-danger mb-2">Plazas limitadas</span>
+    }
+
+    <p class="card-text text-secondary">{{ deporte().descripcion }}</p>
+    <p class="mb-0"><strong>Edades:</strong> {{ deporte().edades }}</p>
+  </div>
+  <div class="card-footer bg-transparent border-0 text-center pb-4">
+    <span class="fs-4 fw-bold text-primary">{{ deporte().precio }} €</span>
+    <span class="text-secondary">/ mes</span>
+  </div>
+</div>
