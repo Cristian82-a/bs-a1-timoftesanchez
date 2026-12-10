@@ -1,59 +1,98 @@
-# BsA1Timoftesanchez
+# CD Sierra Azul · BS-A1
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Web de un club deportivo ficticio hecha con **Angular** y **Bootstrap 5**. Ejercicio BS-A1 (Bootstrap + Angular, nivel fácil) de la Tarea 1 de Diseño de Interfaces Web (DIW), 2.º DAW, IES L'Estació.
 
-## Development server
+## Descripción
 
-To start a local development server, run:
+La página presenta el club con:
+- Un **menú de navegación** fijo que se pliega en móvil.
+- Un **carrusel** de portada con mensajes del club.
+- Las **tarjetas de deportes** con precio, edades y aviso de plazas limitadas.
+- Una **tabla de horarios** con filtro por deporte.
+- Un **formulario de inscripción** con validación.
+- Un **pie de página** con contacto y redes sociales.
 
-```bash
-ng serve
+Todo el diseño es responsive (móvil, tablet y escritorio) gracias a la rejilla y los componentes de Bootstrap.
+
+## Tecnologías
+
+- Angular 22 (componentes standalone, señales y control flow `@for` / `@if`)
+- Bootstrap 5.3 (CSS y JavaScript instalados con npm)
+- TypeScript
+- Node.js, npm y Angular CLI
+
+## Instalación y ejecución
+
+1. Clona el repositorio:
+   ```bash
+   git clone https://github.com/Cristian82-a/bs-a1-timoftesanchez.git
+   ```
+2. Entra en la carpeta:
+   ```bash
+   cd bs-a1-timoftesanchez
+   ```
+3. Instala las dependencias:
+   ```bash
+   npm install
+   ```
+4. Arranca el servidor de desarrollo:
+   ```bash
+   npm start
+   ```
+   (Si tienes Angular CLI instalado de forma global, también puedes usar `ng serve`).
+5. Abre en el navegador `http://localhost:4200`.
+
+## Integración de Bootstrap
+
+Bootstrap se ha instalado con `npm install bootstrap` y se ha registrado en `angular.json`:
+- En `styles`: `node_modules/bootstrap/dist/css/bootstrap.min.css`
+- En `scripts`: `node_modules/bootstrap/dist/js/bootstrap.bundle.min.js` (necesario para el menú plegable y el carrusel)
+
+## Estructura de componentes
+
+```
+src/app/
+├── app.ts / app.html           → Componente raíz que une todas las secciones
+└── components/
+    ├── navbar/                 → Menú de navegación plegable
+    ├── hero/                   → Carrusel de portada
+    ├── deportes/               → Lista de deportes (componente padre)
+    ├── tarjeta-deporte/        → Tarjeta de un deporte (componente hijo)
+    ├── horarios/               → Tabla de horarios con filtro
+    ├── inscripcion/            → Formulario de inscripción validado
+    └── footer/                 → Contacto, redes sociales y copyright
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Cada componente tiene su lógica (`.ts`), su plantilla (`.html`) y sus estilos encapsulados (`.css`), y se ha creado con `ng generate component`.
 
-## Code scaffolding
+| Componente | Conceptos de Angular utilizados | Componentes de Bootstrap |
+|---|---|---|
+| Navbar | `@for`, `[href]` | navbar, collapse |
+| Hero | `@for` con `$index` y `$first`, `[class.active]`, `[attr.*]` | carousel |
+| Deportes | `@for`, paso de datos al hijo con `[deporte]` | grid (`row-cols-*`) |
+| TarjetaDeporte | `input.required()`, interfaz TypeScript, `@if` | card, badge |
+| Horarios | `signal()`, `computed()`, `(click)`, `@empty` | table, table-responsive, buttons |
+| Inscripcion | `FormsModule`, `[(ngModel)]`, `(ngSubmit)`, validación, `@if` | forms, validation, alert |
+| Footer | `@for`, `[href]` | grid, utilidades de color |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Diseño responsive
 
-```bash
-ng generate component component-name
-```
+- **Móvil:** el menú se pliega en un botón de hamburguesa, las tarjetas y las columnas del footer se apilan y la tabla de horarios se desplaza en horizontal.
+- **Tablet (`md`):** las tarjetas de deportes pasan a 2 columnas y el formulario a 2 columnas.
+- **Escritorio (`lg`):** el menú se muestra completo y las tarjetas pasan a 4 columnas.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Uso de inteligencia artificial
 
-```bash
-ng generate --help
-```
+En este proyecto he usado **Claude (Anthropic)** como asistente para:
+- Planificar la estructura de componentes.
+- Generar y revisar parte del código de Angular y de las clases de Bootstrap.
+- Resolver errores durante el desarrollo.
+- Redactar este README y la memoria.
 
-## Building
+He revisado, probado y entendido todo el código antes de incluirlo en el proyecto.
 
-To build the project run:
+## Autor
 
-```bash
-ng build
-```
+**Cristian Timofte Sánchez** · critimsan@alu.edu.gva.es · [GitHub](https://github.com/Cristian82-a)
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+> El club, los datos de contacto, los horarios y los precios son ficticios. Las imágenes del carrusel son marcadores de posición de placehold.co.
