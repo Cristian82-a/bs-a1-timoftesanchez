@@ -1,0 +1,44 @@
+<footer id="contacto" class="bg-dark text-white pt-5 pb-3">
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <h3 class="h5 fw-bold">⚽ CD Sierra Azul</h3>
+        <p class="text-white-50 mb-0">
+          Club deportivo familiar dedicado a la formación de jóvenes deportistas desde 2005.
+        </p>
+      </div>
+
+      <div class="col-md-4">
+        <h3 class="h5 fw-bold">Contacto</h3>
+        <ul class="list-unstyled text-white-50 mb-0">
+          <li>📍 Avenida del Deporte, 12 · Valencia</li>
+          <li>📞 960 000 000</li>
+          <li>
+            ✉️
+            <a href="mailto:critimsan@alu.edu.gva.es" class="link-light link-offset-2">critimsan&#64;alu.edu.gva.es</a>
+          </li>
+          <li>🕒 Lunes a viernes, 16:00 - 21:00</li>
+        </ul>
+      </div>
+
+      <div class="col-md-4">
+        <h3 class="h5 fw-bold">Síguenos</h3>
+        <div class="d-flex flex-wrap gap-2">
+          @for (red of redes; track red.nombre) {
+            <a [href]="red.url" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">
+              {{ red.nombre }}
+            </a>
+          }
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="border-secondary my-4" />
+
+    <p class="text-center text-white-50 small mb-0">
+      © {{ anio }} CD Sierra Azul · Proyecto académico de Cristian Timofte Sánchez
+    </p>
+  </div>
+</footer>
