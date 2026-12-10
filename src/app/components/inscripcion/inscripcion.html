@@ -1,0 +1,116 @@
+<section id="inscripcion" class="py-5 bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h2 class="text-center fw-bold mb-2">Inscripción</h2>
+        <p class="text-center text-secondary mb-4">Rellena el formulario y te contactaremos en 48 horas.</p>
+
+        @if (enviadoPor()) {
+          <div class="alert alert-success d-flex justify-content-between align-items-center" role="alert">
+            <span>¡Gracias, <strong>{{ enviadoPor() }}</strong>! Hemos recibido tu inscripción.</span>
+            <button type="button" class="btn-close" aria-label="Cerrar" (click)="enviadoPor.set('')"></button>
+          </div>
+        }
+
+        <form #formulario="ngForm" (ngSubmit)="enviar(formulario)" novalidate class="card card-body shadow-sm border-0 p-4">
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label for="nombre" class="form-label">Nombre completo</label>
+              <input
+                id="nombre"
+                name="nombre"
+                type="text"
+                class="form-control"
+                [(ngModel)]="datos.nombre"
+                #campoNombre="ngModel"
+                required
+                minlength="3"
+                [class.is-invalid]="campoNombre.invalid && campoNombre.touched"
+                [class.is-valid]="campoNombre.valid && campoNombre.touched"
+              />
+              <div class="invalid-feedback">Escribe tu nombre (mínimo 3 letras).</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="email" class="form-label">Correo electrónico</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                class="form-control"
+                [(ngModel)]="datos.email"
+                #campoEmail="ngModel"
+                required
+                email
+                [class.is-invalid]="campoEmail.invalid && campoEmail.touched"
+                [class.is-valid]="campoEmail.valid && campoEmail.touched"
+              />
+              <div class="invalid-feedback">Escribe un correo válido, por ejemplo nombre&#64;correo.com.</div>
+            </div>
+
+            <div class="col-md-4">
+              <label for="edad" class="form-label">Edad</label>
+              <input
+                id="edad"
+                name="edad"
+                type="number"
+                class="form-control"
+                [(ngModel)]="datos.edad"
+                #campoEdad="ngModel"
+                required
+                min="4"
+                max="99"
+                [class.is-invalid]="campoEdad.invalid && campoEdad.touched"
+                [class.is-valid]="campoEdad.valid && campoEdad.touched"
+              />
+              <div class="invalid-feedback">La edad debe estar entre 4 y 99 años.</div>
+            </div>
+
+            <div class="col-md-8">
+              <label for="deporte" class="form-label">Deporte</label>
+              <select
+                id="deporte"
+                name="deporte"
+                class="form-select"
+                [(ngModel)]="datos.deporte"
+                #campoDeporte="ngModel"
+                required
+                [class.is-invalid]="campoDeporte.invalid && campoDeporte.touched"
+                [class.is-valid]="campoDeporte.valid && campoDeporte.touched"
+              >
+                <option value="" disabled>Elige un deporte</option>
+                @for (deporte of deportes; track deporte) {
+                  <option [value]="deporte">{{ deporte }}</option>
+                }
+              </select>
+              <div class="invalid-feedback">Elige un deporte.</div>
+            </div>
+
+            <div class="col-12">
+              <div class="form-check">
+                <input
+                  id="acepto"
+                  name="acepto"
+                  type="checkbox"
+                  class="form-check-input"
+                  [(ngModel)]="datos.acepto"
+                  #campoAcepto="ngModel"
+                  required
+                  [class.is-invalid]="campoAcepto.invalid && campoAcepto.touched"
+                />
+                <label for="acepto" class="form-check-label">Acepto la política de privacidad del club.</label>
+                <div class="invalid-feedback">Debes aceptar la política de privacidad.</div>
+              </div>
+            </div>
+
+            <div class="col-12 d-grid d-md-flex justify-content-md-end">
+              <button type="submit" class="btn btn-primary btn-lg px-5">Enviar inscripción</button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
